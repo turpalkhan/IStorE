@@ -1,0 +1,53 @@
+﻿@using IStorE.DAL.Models;
+@model IEnumerable<News>;
+@{
+    ViewData["Title"] = "Новости";
+
+}
+
+<div style="margin-top: 50px; display:flex;" class="text-center">
+    <a hidden="@(User.Identity.IsAuthenticated ? true : false)" asp-controller="Autification" asp-action="Registration" asp-area="" style="position: absolute; margin-left: 85%; background: white; border: 0px"><img src="~/Image/pngwing 1 (1).png" /></a>
+    <a hidden="@(User.Identity.IsAuthenticated ? false : true)" asp-controller="Autification" asp-action="Account" asp-area="" style="position: absolute; margin-left: 85%; background: white; border: 0px"><img src="~/Image/pngwing 1 (1).png" /></a>
+    <a asp-controller="Home" asp-action="Index" class="Logotip">IStorE</a>
+    <a hidden="@(User.IsInRole($"{Role.Адининстратор.ToString()}") ? false : true)" asp-controller="Newses" asp-action="CreateNews" class="ButtonL" style="left: 111px; font-size: 15px; top: 90px;">Добавить Новость</a>
+</div>
+
+<div class="Menu">
+    <a asp-controller="Newses" asp-action="VseNews" class="ButtonL">Новости</a>
+    <a asp-controller="Catalog" asp-action="VsePhone" class="ButtonC">Каталог</a>
+    <a asp-controller="Home" asp-action="ONas" class="ButtonR">О нас</a>
+</div>
+
+<div class="Poloska"></div>
+
+<div>
+    @if (Model.Count() < 1)
+    {
+        <h1 class="display-4 text-center" style="text-align:center;  margin-top: 87px;">Новостей на данный момент нету</h1>
+        <div style="height: 700px;"></div>
+    }
+
+   
+      
+
+    @foreach (var item in Model)
+    {
+        <div class="row" style="margin-top: 30px;">
+            <div class="row" style="text-align: center; width: 70%; margin-left: auto; margin-right: auto;">
+                @if (item.Image != null)
+                {
+                    <img style="text-align: center; margin-left: auto; width: 501px; height:300px; margin-right: auto;" src="data:image/jpeg;base64,@(Convert.ToBase64String(item.Image))" />
+                }
+                <div style="text-align: center; width: 60%; margin-right: auto; margin-left: auto;">
+                    <h3 class="col-10" style="margin-left: auto; margin-right: auto; margin-top: 10px; font-size: 20px; text-align: center;">@item.Name</h3>
+                </div>
+                
+                <p style="text-align: center; margin-top: 20px; text-align: center; margin-top: 17px; width: 725px; margin-left: auto; margin-right: auto;">@item.Description</p>
+                <p style="font-size: 15px; font-weight: normal"><span style="font-size: 15px; font-weight: bold;">Дата выпуска новости: </span>@item.Date</p>
+                @*<p>@item.Date</p>*@
+                <a hidden="@(User.IsInRole($"{Role.Адининстратор.ToString()}") ? false : true)" asp-controller="Newses" asp-action="EditNewses" asp-route-id="@item.Id" class="ButtonC" style="font-size: 15px">Редактировать</a>
+                <a hidden="@(User.IsInRole($"{Role.Адининстратор.ToString()}") ? false : true)" asp-controller="Newses" asp-action="DeleteNews" asp-route-id="@item.Id" class="ButtonC" style="font-size: 15px">Удалить</a>
+            </div>
+        </div>
+    }
+</div>

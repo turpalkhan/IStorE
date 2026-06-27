@@ -1,0 +1,60 @@
+﻿@model IStorE.Models.RegistrView;
+
+
+
+<div style="margin-top: 50px; display:flex;" class="text-center">
+    <a hidden="@(User.Identity.IsAuthenticated ? true : false)" asp-controller="Autification" asp-action="Registration" asp-area="" style="position: absolute; margin-left: 85%; background: white; border: 0px"><img src="~/Image/pngwing 1 (1).png" /></a>
+    <a hidden="@(User.Identity.IsAuthenticated ? false : true)" asp-controller="Autification" asp-action="Account" asp-area="" style="position: absolute; margin-left: 85%; background: white; border: 0px"><img src="~/Image/pngwing 1 (1).png" /></a>
+    <a asp-controller="Home" asp-action="Index"  class="Logotip">IStorE</a>
+</div>
+
+
+<div class="Poloska"></div>
+
+<p style="font-size: 60px; text-align:center; font-weight: 400;margin-top:50px;">Регистрация</p>
+    <div asp-validation-summary="ModelOnly" style="color:red; display:flex; justify-content:center;"></div>
+
+<form asp-action="Registration" asp-controller="Autification" asp-anti-forgery="true">
+    <div class="text-center" style=" position: relative;">
+        <div class="text-center" style="align-items: center; margin-left: auto; display: grid; margin-right: auto;">
+            <input placeholder="Имя" style="margin-left: auto; margin-right: auto;" asp-for="Name" class="Pole" type="text" />
+            <span style="color: red" asp-validation-for="Name"></span>
+        </div>
+
+        <div class="text-center" style="align-items: center; margin-left: auto; margin-right: auto; display:grid;">
+            <input placeholder="Фамилия" asp-for="Surname" class="Pole" type="text" style="margin-left: auto; margin-right: auto;" />
+            <span style="color: red" asp-validation-for="Surname"></span>
+        </div>
+
+        <div class="text-center" style="align-items: center; margin-left: auto; margin-right: auto; display:grid;">
+            <input placeholder="Логин" class="Pole" asp-for="Login" type="text" style="margin-left: auto; margin-right: auto;" />
+            <span style="color: red" asp-validation-for="Login"></span>
+        </div>
+
+        <div class="text-center" style="align-items: center; margin-left: auto; margin-right: auto; display:grid;">
+            <input placeholder="Пароль" class="Pole" asp-for="Password" type="password" style="margin-left: auto; margin-right: auto;" />
+            <span style="color: red" asp-validation-for="Password"></span>
+        </div>
+
+        <div class="text-center" style="align-items: center; margin-left: auto; margin-right: auto; display:grid;">
+            <input placeholder="Почта" class="Pole" asp-for="Email" type="email" style="margin-left: auto; margin-right: auto;" />
+            <span style="color: red" asp-validation-for="Email"></span>
+        </div>
+
+
+        <div class="text-center" style="align-items: center; margin-left: auto; margin-right: auto;">
+            <button type="submit" value="Зарегистрироваться" class="OK">OK</button>
+        </div>
+
+        <div class="text-center" style="margin-top: 25px;">
+            <a asp-controller="Autification" asp-action="Vhod" class="Ac">Есть Аккаунт</a>
+        </div>
+
+    </div>
+</form>
+
+@section scripts {
+    <script src="https://ajax.aspnetcdn.com/ajax/jQuery/jquery-3.5.1.min.js"></script>
+    <script src="https://ajax.aspnetcdn.com/ajax/jquery.validate/1.17.0/jquery.validate.min.js"></script>
+    <script src="https://ajax.aspnetcdn.com/ajax/jquery.validation.unobtrusive/3.2.10/jquery.validate.unobtrusive.min.js"></script>
+}

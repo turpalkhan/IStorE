@@ -1,0 +1,50 @@
+﻿@using IStorE.DAL;
+@model News;
+@{
+	ViewData["Title"] = "Добавление Новости";
+}
+<div style="margin-top: 50px; display:flex;" class="text-center">
+	<a hidden="@(User.Identity.IsAuthenticated ? true : false)" asp-controller="Autification" asp-action="Registration" asp-area="" style="position: absolute; margin-left: 85%; background: white; border: 0px"><img src="~/Image/pngwing 1 (1).png" /></a>
+	<a hidden="@(User.Identity.IsAuthenticated ? false : true)" asp-controller="Autification" asp-action="Account" asp-area="" style="position: absolute; margin-left: 85%; background: white; border: 0px"><img src="~/Image/pngwing 1 (1).png" /></a>
+	<a asp-controller="Home" asp-action="Index" class="Logotip">IStorE</a>
+
+	<a hidden="@(User.IsInRole($"{Role.Клиент.ToString()}") ? false : true)" asp-controller="Catalog" asp-action="FavoritePage" class="ButtonL" style="left: 111px; font-size: 15px; top: 130px;">Корзина</a>
+</div>
+
+<div class="Menu">
+	<a asp-controller="Newses" asp-action="VseNews" class="ButtonL">Новости</a>
+	<a asp-controller="Catalog" asp-action="VsePhone" class="ButtonC">Каталог</a>
+	<a asp-controller="Home" asp-action="ONas" class="ButtonR">О нас</a>
+</div>
+
+<div class="Poloska"></div>
+<p style="font-size: 40px; text-align:center; font-weight: 400; margin-top:20px; font-family: Arial">Добавление новости</p>
+
+<br />
+<form asp-action="CreateNews" asp-controller="Newses" enctype="multipart/form-data">
+
+	<div asp-validation-summary="ModelOnly" style="color:red; display:flex; justify-content:center;"></div>
+	<div class="form-group">
+		<label asp-for=Image class="control-label">Фото</label>
+		<div>
+		  <input name="Image" type="file" class="form-control" />
+	      <span style="color: red" asp-validation-for="Image"></span>
+		</div>
+	</div>
+
+	<div class="form-group">
+		<label asp-for=Name class="control-label">Заголовок</label>
+		<input type="text" asp-for=Name class="form-control" />
+		<span style="color: red" asp-validation-for="Name"></span>
+	</div>
+
+	<div class="form-group">
+		<label asp-for="Description" class="control-label">Текст</label>
+		<textarea asp-for="Description" class="form-control"></textarea>
+		<span style="color: red" asp-validation-for="Description"></span>
+	</div>
+
+	<div class="form-group" style="margin-top:10px">
+		<input type="submit" value="Отправить" class="ButtonC" />
+	</div>
+</form>

@@ -1,0 +1,44 @@
+﻿@using IStorE.DAL;
+@model VhodModels;
+
+<form asp-action="Vhod" asp-controller="Autification" asp-antiforgery="true">
+<div style="margin-top: 50px; display:flex;" class="text-center">
+    <a hidden="@(User.Identity.IsAuthenticated ? true : false)" asp-controller="Autification" asp-action="Registration" asp-area="" style="position: absolute; margin-left: 85%; background: white; border: 0px"><img src="~/Image/pngwing 1 (1).png" /></a>
+    <a hidden="@(User.Identity.IsAuthenticated ? false : true)" asp-controller="Autification" asp-action="Account" asp-area="" style="position: absolute; margin-left: 85%; background: white; border: 0px"><img src="~/Image/pngwing 1 (1).png" /></a>
+    <a asp-controller="Home" asp-action="Index" class="Logotip">IStorE</a>
+</div>
+
+
+<div class="Poloska"></div>
+
+<p style="font-size: 60px; text-align:center; font-weight: 400;margin-top:50px;">Вход</p>
+    <div <div asp-validation-summary="ModelOnly" style="color:red; display:flex; justify-content:center;"></div>
+<div class="text-center" style=" position: relative;">
+      <div class="text-center" style="align-items: center; margin-left: auto; display: grid; margin-right: auto;">
+          <input placeholder="Логин" asp-for="Login" class="Pole" type="text" style="margin-left: auto; margin-right: auto;"/>
+          <span style="color: red" asp-validation-for="Login"></span>
+      </div>
+      <div class="text-center" style="align-items: center; margin-left: auto; display: grid; margin-right: auto;">
+          <input placeholder="Пароль" asp-for="Password" class="Pole" type="password" style="margin-left: auto; margin-right: auto;"/>
+          <span style="color: red" asp-validation-for="Password"></span>
+      </div>
+      
+      <div class="text-center">
+          <button type="submit" value="Войти" class="OK">OK</button>
+      </div>
+      
+      <div class="text-center" style="margin-top: 25px;">
+          <a asp-controller="Autification" asp-action="Registration" class="Ac">Нет Аккаунта</a>
+      </div>
+      <div class="text-center" style="margin-top: 25px;">
+          <a asp-controller="Autification" asp-action="Confirmation" class="Ac">Забыл пароль</a>
+      </div>
+</div
+>
+</form>
+
+@section scripts {
+
+    <script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+    <script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+}

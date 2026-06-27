@@ -1,0 +1,81 @@
+﻿@using IStorE.Models;
+@model AddressViewModel;
+
+<div style="margin-top: 50px; display:flex;" class="text-center">
+	<a hidden="@(User.Identity.IsAuthenticated ? true : false)" asp-controller="Autification" asp-action="Registration" asp-area="" style="position: absolute; margin-left: 85%; background: white; border: 0px"><img src="~/Image/pngwing 1 (1).png" /></a>
+	<a hidden="@(User.Identity.IsAuthenticated ? false : true)" asp-controller="Autification" asp-action="Account" asp-area="" style="position: absolute; margin-left: 85%; background: white; border: 0px"><img src="~/Image/pngwing 1 (1).png" /></a>
+	<h1 class="Logotip">IStorE</h1>
+
+</div>
+
+<div class="Menu">
+	<a asp-controller="Newses" asp-action="VseNews" class="ButtonL">Новости</a>
+	<a asp-controller="Catalog" asp-action="VsePhone" class="ButtonC">Каталог</a>
+	<a asp-controller="Home" asp-action="ONas" class="ButtonR">О нас</a>
+</div>
+
+<div class="Poloska"></div>
+
+<p style="font-size: 50px; font-weight: bold; text-align:center; margin-top:30px;">Оформление заказа</p>
+
+<div style="margin-top: 40px; text-align:center; text-align: center; margin-left: auto; margin-right: auto; width: 54%;">
+	<form asp-action="Finish" asp-controller="Catalog" enctype="multipart/form-data">
+		<div class="form-group">
+			<label style="font-size:30px;">Банк</label>
+			<select style="margin-top: 10px;">
+				<option>Сберабанк</option>
+				<option>Тинькофф</option>
+				<option>ВТБ Банк</option>
+				<option>РосСельхозБанк</option>
+			</select>
+
+
+			<div class="form-group" style="margin-top:25px;">
+				<label class="control-label" style="font-weight:bold">Номер карты</label>
+				<div style="display: flex; justify-content: center;">
+					<input style="margin-top: 10px; width: 10%; text-align: center; margin-left: 1%; margin-right: 1%;" type="number" min="1000" max="9999" class="form-control" />
+					<input style="margin-top: 10px; width: 10%; text-align: center; margin-left: 1%; margin-right: 1%;" type="number" min="1000" max="9999" class="form-control" />
+					<input style="margin-top: 10px; width: 10%; text-align: center; margin-left: 1%; margin-right: 1%;" type="number" min="1000" max="9999" class="form-control" />
+					<input style="margin-top: 10px; width: 10%; text-align: center; margin-left: 1%; margin-right: 1%;" type="number" min="1000" max="9999" class="form-control" />
+				</div>
+			</div>
+
+			<div>
+				<div class="form-group" style="margin-top:10px;">
+					<label class="control-label" style="font-weight:bold">Действует до</label>
+					<div style="display: flex; justify-content: center;">
+						<p style="margin-top: 3%;">месяц</p>
+						<input style="margin-top: 10px; width: 7%; text-align: center; margin-left: 1%; margin-right: 1%;" type="number" max="12" min="4" class="form-control" />
+						<input style="margin-top: 10px; width: 7%; text-align: center; margin-left: 1%; margin-right: 1%; background: white;" value="/" ReadOnly="readonly" Enabled="false" class="form-control" />
+						<input style="margin-top: 10px; width: 7%; text-align: center; margin-left: 1%; margin-right: 1%;" type="number" max="99" min="24" class="form-control" />
+						<p style="margin-top: 3%">год</p>
+					</div>
+				</div>
+				<div class="form-group" style="margin-top:10px;">
+					<label class="control-label" style="font-weight:bold">CVV/CVC</label>
+					<div style="display: flex; justify-content: center;">
+						<input style="margin-top: 10px; width: 9%; text-align: center; margin-left: 1%; margin-right: 1%;" type="number" min="100" max="999" class="form-control" />
+					</div>
+				</div>
+			</div>
+
+			<div>
+				<label style="font-size:30px;">Пукт выдачи:</label>
+				<select asp-for="Name" style="margin-top: 10px; width: 100%; width: 45%; text-align: center;">
+					<option value="город Новосибирск, ул. Космическая 14">город Новосибирск, улица Космическая 14</option>
+					<option value="город Астрахань, улица Адмиралтейская улица 15">город Астрахань, улица Адмиралтейская улица 15</option>
+					<option value="город Москва, улица Нанитьева 7">город Москва, улица Нанитьева 7</option>
+					<option value="город Ставрополь, улица Березовская 11">город Ставрополь, улица Березовская 11</option>
+					<option value="город Краснодар, ул. Бульварная 1">город Краснодар, ул. Бульварная 1</option>
+				</select>
+			</div>
+
+
+		</div>
+
+		<div class="text-center" style="margin-top: 10px;">
+			<input type="submit" value="Оформить" class="ButtonC" />
+		</div>
+
+	</form>
+</div>

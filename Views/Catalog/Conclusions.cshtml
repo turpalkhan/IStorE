@@ -1,0 +1,38 @@
+﻿@using IStorE.DAL;
+@using IStorE.DAL.Models;
+
+@model dynamic;
+
+<div style="margin-top: 50px; display:flex;" class="text-center">
+    <a hidden="@(User.Identity.IsAuthenticated ? true : false)" asp-controller="Autification" asp-action="Registration" asp-area="" style="position: absolute; margin-left: 85%; background: white; border: 0px"><img src="~/Image/pngwing 1 (1).png" /></a>
+    <a hidden="@(User.Identity.IsAuthenticated ? false : true)" asp-controller="Autification" asp-action="Account" asp-area="" style="position: absolute; margin-left: 85%; background: white; border: 0px"><img src="~/Image/pngwing 1 (1).png" /></a>
+    <a asp-controller="Home" asp-action="Index" class="Logotip">IStorE</a>
+    <a hidden="@(User.IsInRole($"{Role.Клиент.ToString()}") ? false : true)" asp-controller="Catalog" asp-action="FavoritePage" class="ButtonL" style="left: 111px; font-size: 15px; top: 90px;">Корзина</a>
+</div>
+
+<div class="Menu">
+    <a asp-controller="Newses" asp-action="VseNews" class="ButtonL">Новости</a>
+    <a asp-controller="Catalog" asp-action="VsePhone" class="ButtonC">Каталог</a>
+    <a asp-controller="Home" asp-action="ONas" class="ButtonR">О нас</a>
+</div>
+
+<div class="Poloska"></div>
+
+<p style="font-size: 60px; text-align:center; font-weight: 400;margin-top:20px; font-family: Arial">Вывод</p>
+<p style="text-align:center; font-size:20px; font-weight: bold"><span style="text-align:center; font-size:20px; font-weight: bold">Итого: </span>@Model.Sum<span style="text-align:center; font-size:20px; font-weight: bold"> Руб.</span></p>
+@foreach (var item in Model.Conclusions)
+{
+   <div class="col" style="text-align: center; width: 38%; margin-top: 10px; margin-left: auto; margin-right: auto; border: solid 1px black;  margin-left: auto;">
+       <p class="col-10" style="margin-left: auto; margin-right:auto; margin-top:20px;"><span>Модель: </span>@item.Name</p>
+       <p><span>Цена: </span>@item.Sale<span> Руб.</span></p>
+        <p><span>Количество: </span>@item.Amount</p>
+       <p><span>Сумма: </span>@item.Price<span> Руб.</span></p>
+   </div>
+}
+<div>
+      
+
+</div>
+<div class="text-center" style="margin-top: 10px;">
+    <a asp-controller="Catalog" asp-action="Oformleniy" style="font-size; font-weight:bold; padding-top: 1px;" class="ButtonC">OK</a>
+</div>

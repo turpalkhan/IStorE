@@ -1,0 +1,75 @@
+﻿@using IStorE.DAL;
+@using IStorE.DAL.Models;
+
+@model IEnumerable<FavoriteView>;
+
+@{
+	ViewData["Title"] = "Корзина";
+}
+
+<div style="margin-top: 50px; display:flex;" class="text-center">
+    <a hidden="@(User.Identity.IsAuthenticated ? true : false)" asp-controller="Autification" asp-action="Registration" asp-area="" style="position: absolute; margin-left: 85%; background: white; border: 0px"><img src="~/Image/pngwing 1 (1).png" /></a>
+    <a hidden="@(User.Identity.IsAuthenticated ? false : true)" asp-controller="Autification" asp-action="Account" asp-area="" style="position: absolute; margin-left: 85%; background: white; border: 0px"><img src="~/Image/pngwing 1 (1).png" /></a>
+    <a asp-controller="Home" asp-action="Index" class="Logotip">IStorE</a>
+    <a hidden="@(User.IsInRole($"{Role.Клиент.ToString()}") ? false : true)" asp-controller="Home" asp-action="MoyPokupki" class="ButtonL" style="left: 111px; font-size: 15px; top: 90px;">Мои покупки</a>
+</div>
+
+<div class="Menu">
+    <a asp-controller="Newses" asp-action="VseNews" class="ButtonL">Новости</a>
+    <a asp-controller="Catalog" asp-action="VsePhone" class="ButtonC">Каталог</a>
+    <a asp-controller="Home" asp-action="ONas" class="ButtonR">О нас</a>
+</div>
+
+<div class="Poloska"></div>
+
+<p style="font-size: 60px; text-align:center; font-weight: 400;margin-top:20px; font-family: Arial">Корзина</p>
+<div asp-validation-summary="ModelOnly" style="color:red; display:flex; justify-content:center; font-size: 20px; margin-top: 3%"></div>
+
+<div style="display:flex; border: none;">
+
+    <div style="background: white; width: 100%; height: 100%; display:flex; flex-wrap:wrap;  justify-content: flex-start;">
+        @if (Model.Count() < 1)
+        {
+            <h1 class="display-4 text-center" style="text-align:center; margin-left:auto; margin-right: auto;">На данный момент Корзина пуста</h1>
+            <div style="height: 700px;"></div>
+        }
+    
+     <form method="post" asp-controller="Catalog" asp-action="FavoritePage">
+       <div style=" display:flex; flex-wrap:wrap;">
+         @foreach (var item in Model)
+         {
+             <div class="col" style="text-align: center; margin-top: 10px; margin-left: 11px; border: 1px solid black;  margin-right: 11px; max-width: 280px; min-width: 280px;;">
+         
+                 <input id="id" name="id" type="checkbox" value="@item.Id"/>
+                 <h3 class="align-content-center">Заказ</h3>
+         
+                 <img style="text-align: center; margin-left: auto; width: 250px; height:320px; margin-right: auto;" src="data:image/jpeg;base64,@(Convert.ToBase64String(item.Image))" />
+                     
+                 <p class="col-10" style="margin-left: auto; margin-right:auto; margin-top:20px;"><span>Модель: </span>@item.Name</p>
+                 <p style="text-align: center; margin-top: 20px; text-align: center; margin-top: 20px; margin-left: auto; margin-right: auto;"><span>Памьть: </span>@item.Gb</p>
+                 <p><span>Цвет: </span>@item.Baground</p>
+                 <p><span>Цена: </span>@item.Sale<span> Руб.</span></p>
+                  <input type="number" style="text-align: center; width: 60%; margin-left: auto; margin-right: auto;" asp-for="@item.Amount" name="amount[@item.Id]" min="1" max="20" value="1" step="1"/>
+                  <span style="color: red" asp-validation-for="@item.Amount"></span> 
+                 <div>
+                     <a asp-controller="Catalog" asp-action="DeleteFavorite" class="btn btn-danger" asp-route-id="@item.Id">Удалить</a>
+                 </div>
+                 <span class="text-danger">@item.ErrorMessage</span>
+             </div>
+         }
+       </div>
+          @*  <input type="submit"  class="btn btn-info" id="id" name="id" style="background: green; height:20px; width:30px">Оформить</input>*@
+        @if (Model.Count() > 0)
+        {
+            <input type="submit" value="Оформить" class="ButtonC" style="margin-left: auto; margin-right:auto; display: block; margin-top: 11px;" />
+        }
+     </form>
+    </div>
+
+</div>
+
+@section scripts {
+
+    <script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+    <script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+}

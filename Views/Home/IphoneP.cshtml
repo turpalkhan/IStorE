@@ -1,0 +1,20 @@
+﻿<div style="margin-top: 50px; display:flex;" class="text-center">
+    <a hidden="@(User.Identity.IsAuthenticated ? true : false)" asp-controller="Autification" asp-action="Registration" asp-area="" style="position: absolute; margin-left: 85%; background: white; border: 0px"><img src="~/Image/pngwing 1 (1).png" /></a>
+    <a hidden="@(User.Identity.IsAuthenticated ? false : true)" asp-controller="Autification" asp-action="Account" asp-area="" style="position: absolute; margin-left: 85%; background: white; border: 0px"><img src="~/Image/pngwing 1 (1).png" /></a>
+    <a asp-controller="Home" asp-action="Index" class="Logotip">IStorE</a>
+
+</div>
+
+<div class="Menu">
+    <a asp-controller="Newses" asp-action="VseNews" class="ButtonL">Новости</a>
+    <a asp-controller="Catalog" asp-action="VsePhone" class="ButtonC">Каталог</a>
+    <a asp-controller="Home" asp-action="ONas" class="ButtonR">О нас</a>
+</div>
+
+<div class="Poloska"></div>
+
+<div class="center">
+    <h1 style="text-align:center; margin-top: 23px;">Телефон из категории Ретро</h1>
+    <img style="margin-top: 50px; display: block; margin-left: auto; margin-right: auto; width: 760px;" src="~/Image/iiii.jpg"><img>
+    <p style="text-align:center; margin-top: 30px; margin-left: auto; margin-right: auto; width: 70%;">iPhone 5 был представлен в 2012, в то время Apple координально шагнули вперёд.Он сильно отличался от своих предшествинков например: размерами, процессором, памятью и корпус у него стал Алюиминевый. Данный телефон на сегодянщний день является одним из самых редких iPhone. Цена не распокованного устроуства может достигить около 500000руб, что превышает в 11 раз больше его цены когда он только вышел. Их было продано около 146 миллиона штук.</p>
+</div>
